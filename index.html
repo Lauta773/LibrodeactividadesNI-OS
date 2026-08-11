@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi primer libro de actividades | Next Level eBooks</title>
+  <meta name="description" content="Más de 80 actividades imprimibles para niños y niñas de 3, 4 y 5 años: trazos, números, colores, laberintos, lógica y creatividad.">
+  <meta property="og:title" content="Mi primer libro de actividades">
+  <meta property="og:description" content="Aprende, juega y diviértete con más de 80 actividades listas para imprimir.">
+  <meta property="og:image" content="./mockup-actividades.webp">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#54208f">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <style>:root {
+  --purple: #54208f;
+  --purple-dark: #321258;
+  --purple-soft: #f1e8ff;
+  --pink: #ff4f7b;
+  --blue: #1688d4;
+  --green: #65a91c;
+  --yellow: #ffc928;
+  --orange: #ff7b18;
+  --ink: #2c2340;
+  --muted: #6d6579;
+  --cream: #fffaf1;
+  --white: #ffffff;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--cream);
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+
+.top-note {
+  background: var(--purple-dark);
+  color: white;
+  padding: .62rem 1rem;
+  text-align: center;
+  font-size: .76rem;
+  font-weight: 800;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+}
+.site-header {
+  width: min(1180px, calc(100% - 40px));
+  min-height: 84px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.brand { display: flex; align-items: center; gap: .75rem; }
+.brand-mark {
+  width: 45px; height: 45px; display: grid; place-items: center;
+  border-radius: 14px; background: var(--purple); color: white;
+  font-weight: 900; box-shadow: 0 8px 20px #54208f35;
+}
+.brand strong { display: block; font-size: 1.05rem; color: var(--purple-dark); }
+.brand small { display: block; margin-top: .18rem; color: var(--muted); font-size: .58rem; letter-spacing: .12em; }
+.header-cta, .primary-cta, .secondary-cta {
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: 999px; font-weight: 900; transition: transform .2s ease, box-shadow .2s ease;
+}
+.header-cta { background: var(--purple); color: white; padding: .86rem 1.35rem; font-size: .85rem; }
+.header-cta:hover, .primary-cta:hover, .secondary-cta:hover { transform: translateY(-2px); }
+
+.hero {
+  position: relative;
+  width: min(1240px, calc(100% - 32px));
+  min-height: 650px;
+  margin: 0 auto 1.5rem;
+  padding: clamp(2.3rem, 5vw, 5.2rem);
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  align-items: center;
+  gap: 2rem;
+  overflow: hidden;
+  border-radius: 42px;
+  background:
+    radial-gradient(circle at 7% 16%, #ffd73d 0 4px, transparent 5px),
+    radial-gradient(circle at 44% 10%, #ff6592 0 5px, transparent 6px),
+    linear-gradient(135deg, #fffdf6 0%, #fbf2ff 54%, #e8f6ff 100%);
+  box-shadow: 0 24px 70px rgba(62, 25, 100, .10);
+}
+.hero::before, .hero::after {
+  content: ""; position: absolute; border-radius: 50%; filter: blur(1px); opacity: .7;
+}
+.hero::before { width: 170px; height: 170px; background: #ffdf58; left: -100px; bottom: -80px; }
+.hero::after { width: 110px; height: 110px; background: #ff93af; right: 38%; top: -72px; }
+.hero-copy { position: relative; z-index: 2; }
+.eyebrow {
+  display: inline-flex; align-items: center; gap: .5rem;
+  color: var(--purple); background: white; border: 1px solid #e9ddf6;
+  padding: .62rem .9rem; border-radius: 999px; font-size: .72rem; font-weight: 900;
+  box-shadow: 0 8px 20px rgba(84, 32, 143, .08);
+}
+.eyebrow span { color: var(--yellow); }
+h1, h2, h3 { margin: 0; line-height: 1.07; }
+h1 { max-width: 670px; margin-top: 1.25rem; font-size: clamp(2.7rem, 5vw, 5.05rem); letter-spacing: -.055em; color: var(--purple-dark); }
+h1 em { display: block; color: var(--purple); font-style: normal; }
+.hero-lead { max-width: 640px; margin: 1.35rem 0; color: var(--muted); font-size: clamp(1rem, 1.6vw, 1.18rem); line-height: 1.7; }
+.hero-checks { margin: 0 0 1.55rem; padding: 0; list-style: none; display: grid; gap: .72rem; font-weight: 800; }
+.hero-checks li { display: flex; gap: .65rem; align-items: center; }
+.hero-checks span { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #dff5ca; color: #43870a; font-size: .75rem; flex: 0 0 auto; }
+.hero-price { width: fit-content; margin: 0 0 1rem; display: flex; align-items: baseline; gap: .55rem; color: var(--muted); }
+.hero-price span { font-size: .8rem; font-weight: 800; }
+.hero-price strong { color: var(--purple-dark); font-size: 1.65rem; letter-spacing: -.04em; }
+.primary-cta { gap: .8rem; background: linear-gradient(135deg, var(--pink), #ff745e); color: white; padding: 1.15rem 1.55rem; box-shadow: 0 14px 32px rgba(255, 79, 123, .28); font-size: .92rem; text-align: center; }
+.primary-cta span { font-size: 1.3rem; }
+.microcopy { margin: .82rem 0 0; color: #766e80; font-size: .76rem; font-weight: 700; }
+.hero-visual { position: relative; min-height: 520px; display: grid; place-items: center; z-index: 1; }
+.hero-visual::before { content: ""; position: absolute; width: 87%; aspect-ratio: 1; border-radius: 50%; background: rgba(126, 78, 181, .10); }
+.hero-visual img { position: relative; width: min(100%, 590px); filter: drop-shadow(0 28px 28px rgba(50, 18, 88, .20)); animation: float 5s ease-in-out infinite; z-index: 2; }
+.shape { position: absolute; border-radius: 50%; z-index: 1; }
+.shape-one { width: 26px; height: 26px; background: var(--blue); right: 4%; top: 20%; }
+.shape-two { width: 17px; height: 17px; background: var(--green); left: 5%; bottom: 22%; }
+.floating-card { position: absolute; z-index: 4; display: flex; align-items: center; gap: .65rem; padding: .8rem 1rem; background: rgba(255,255,255,.96); border: 1px solid white; border-radius: 17px; box-shadow: 0 12px 34px rgba(56, 27, 87, .17); }
+.floating-card strong { color: var(--purple); font-size: 1.4rem; }
+.floating-card span { max-width: 78px; font-size: .72rem; font-weight: 900; line-height: 1.2; }
+.card-pages { left: 0; bottom: 18%; }
+.card-print { right: -2%; top: 22%; }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-12px) rotate(1deg); } }
+
+.fact-strip {
+  width: min(1070px, calc(100% - 32px)); margin: -44px auto 0; position: relative; z-index: 6;
+  background: white; border-radius: 24px; box-shadow: 0 18px 46px rgba(50, 18, 88, .13);
+  display: grid; grid-template-columns: repeat(4, 1fr); padding: 1.2rem;
+}
+.fact-strip div { min-height: 64px; display: grid; place-content: center; text-align: center; border-right: 1px solid #eee6f6; }
+.fact-strip div:last-child { border-right: 0; }
+.fact-strip strong { color: var(--purple); font-size: 1.25rem; }
+.fact-strip span { margin-top: .2rem; color: var(--muted); font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; }
+
+.section { width: min(1120px, calc(100% - 40px)); margin: auto; padding: 7rem 0; }
+.section-heading { max-width: 760px; margin: 0 auto 3rem; text-align: center; }
+.section-kicker { display: block; margin-bottom: .85rem; color: var(--pink); font-weight: 900; font-size: .75rem; letter-spacing: .12em; }
+.section-heading h2 { color: var(--purple-dark); font-size: clamp(2.05rem, 4vw, 3.45rem); letter-spacing: -.04em; }
+.section-heading p { margin: 1rem auto 0; color: var(--muted); line-height: 1.7; font-size: 1rem; }
+.highlight-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+.highlight-card { min-height: 220px; padding: 1.65rem; background: white; border-radius: 25px; box-shadow: 0 13px 35px rgba(59, 30, 88, .07); border: 1px solid #f0e9f7; transition: transform .2s ease; }
+.highlight-card:hover { transform: translateY(-5px); }
+.highlight-icon { width: 53px; height: 53px; display: grid; place-items: center; border-radius: 16px; font-size: 1.55rem; background: var(--purple-soft); }
+.highlight-card h3 { margin: 1rem 0 .6rem; color: var(--purple-dark); font-size: 1.15rem; }
+.highlight-card p { margin: 0; color: var(--muted); line-height: 1.6; font-size: .9rem; }
+.card-2 .highlight-icon { background: #e8f5ff; }
+.card-3 .highlight-icon { background: #fff0d4; }
+.card-4 .highlight-icon { background: #ffe7ee; }
+.card-5 .highlight-icon { background: #edf8db; }
+.card-6 .highlight-icon { background: #e7f8f5; }
+
+.early-cta { width: min(1120px, calc(100% - 40px)); margin: 0 auto 5rem; padding: 2.6rem 3rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem; border-radius: 30px; color: white; background: linear-gradient(135deg, var(--purple-dark), var(--purple)); box-shadow: 0 20px 50px rgba(50, 18, 88, .2); }
+.early-cta span { color: #ffd959; font-size: .72rem; font-weight: 900; letter-spacing: .12em; }
+.early-cta h2 { max-width: 700px; margin-top: .65rem; font-size: clamp(1.7rem, 3.2vw, 2.6rem); }
+.secondary-cta { flex: 0 0 auto; padding: 1rem 1.2rem; background: white; color: var(--purple); font-size: .8rem; }
+
+.inside-section {
+  background: var(--purple-dark);
+  color: white;
+  padding: 7rem max(20px, calc((100vw - 1180px) / 2));
+  overflow: hidden;
+}
+.inside-layout { display: grid; grid-template-columns: .74fr 1.26fr; gap: clamp(2rem, 5vw, 5.5rem); align-items: center; }
+.inside-copy { position: sticky; top: 2rem; }
+.inside-copy .section-kicker { color: #ffd959; }
+.inside-copy h2 { max-width: 460px; font-size: clamp(2.4rem, 4vw, 4rem); letter-spacing: -.045em; }
+.inside-copy > p { max-width: 500px; margin: 1.2rem 0 2rem; color: #d9cbe7; line-height: 1.75; }
+.inside-points { display: grid; gap: 1rem; }
+.inside-points div { display: flex; align-items: flex-start; gap: .85rem; }
+.inside-points span { flex: 0 0 auto; width: 38px; height: 38px; display: grid; place-items: center; color: var(--purple-dark); background: #ffd959; border-radius: 12px; font-size: .72rem; font-weight: 900; }
+.inside-points p { margin: .15rem 0 0; color: #d9cbe7; line-height: 1.5; font-size: .87rem; }
+.inside-points strong { color: white; }
+.gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; align-items: start; }
+.page-card { appearance: none; border: 0; padding: 0; background: white; border-radius: 18px; overflow: hidden; cursor: zoom-in; box-shadow: 0 18px 36px rgba(17, 5, 29, .3); transition: transform .24s ease, box-shadow .24s ease; }
+.page-card:hover { transform: translateY(-7px) rotate(.5deg); box-shadow: 0 24px 45px rgba(17, 5, 29, .42); }
+.page-card img { display: block; width: 100%; aspect-ratio: 595 / 842; object-fit: cover; }
+.page-card > span { min-height: 43px; display: flex; align-items: center; justify-content: space-between; padding: .7rem .85rem; color: var(--purple-dark); font: 800 .72rem "Trebuchet MS", Arial, sans-serif; }
+.page-card b { color: var(--pink); font-size: 1rem; }
+.page-card-2, .page-card-5, .page-card-8 { margin-top: 2rem; }
+
+.progress-section { padding-bottom: 8rem; }
+.progress-layout { display: grid; grid-template-columns: 1fr .78fr; gap: 2rem; align-items: center; }
+.progress-list { display: grid; gap: .95rem; }
+.progress-list > div { display: flex; align-items: center; gap: 1rem; padding: 1.25rem; border: 1px solid #ece3f3; border-radius: 20px; background: white; box-shadow: 0 11px 29px rgba(58, 29, 84, .06); }
+.progress-list b { flex: 0 0 auto; width: 46px; height: 46px; display: grid; place-items: center; border-radius: 15px; color: white; background: var(--purple); }
+.progress-list span { display: grid; gap: .25rem; }
+.progress-list strong { color: var(--purple-dark); }
+.progress-list small { color: var(--muted); line-height: 1.45; }
+.diploma-card { position: relative; padding: 1.2rem; background: linear-gradient(145deg, #f1e8ff, #e9f8ff); border-radius: 28px; text-align: center; box-shadow: 0 18px 42px rgba(50, 18, 88, .11); }
+.diploma-card img { display: block; width: min(100%, 430px); margin: auto; border-radius: 14px; box-shadow: 0 12px 30px rgba(50, 18, 88, .11); }
+.diploma-card p { max-width: 440px; margin: 1rem auto .25rem; color: var(--purple-dark); line-height: 1.5; font-weight: 800; font-size: .88rem; }
+.diploma-badge { position: absolute; top: .6rem; right: .5rem; z-index: 2; padding: .62rem .75rem; border-radius: 999px; background: var(--pink); color: white; font-size: .62rem; font-weight: 900; letter-spacing: .08em; box-shadow: 0 8px 20px rgba(255, 79, 123, .25); }
+
+.use-section { padding: 0 20px 7rem; }
+.use-card { width: min(1180px, 100%); margin: auto; padding: clamp(2rem, 5vw, 4.5rem); display: grid; grid-template-columns: 1fr .9fr; gap: clamp(2rem, 5vw, 5rem); border-radius: 36px; background: linear-gradient(135deg, #fff2d3, #fff8ea); border: 1px solid #f4dfb8; }
+.use-copy h2 { max-width: 620px; color: var(--purple-dark); font-size: clamp(2.2rem, 4vw, 3.8rem); letter-spacing: -.045em; }
+.use-copy > p { color: var(--muted); line-height: 1.72; }
+.use-copy ul { margin: 1.5rem 0 0; padding: 0; list-style: none; display: grid; gap: .8rem; }
+.use-copy li { position: relative; padding-left: 1.7rem; color: #4d4558; font-weight: 800; font-size: .88rem; }
+.use-copy li::before { content: "✓"; position: absolute; left: 0; color: var(--green); font-weight: 900; }
+.use-steps { display: grid; gap: 1rem; }
+.use-steps > div { display: grid; grid-template-columns: auto 1fr; column-gap: .85rem; align-items: center; padding: 1.05rem 1.2rem; border-radius: 20px; background: rgba(255,255,255,.8); border: 1px solid white; }
+.use-steps span { grid-row: 1 / 3; width: 52px; height: 52px; display: grid; place-items: center; border-radius: 18px; color: white; background: var(--purple); font-weight: 900; font-size: 1.1rem; }
+.use-steps > div:nth-child(2) span { background: var(--pink); }
+.use-steps > div:nth-child(3) span { background: var(--blue); }
+.use-steps strong { color: var(--purple-dark); font-size: 1.05rem; }
+.use-steps p { margin: .12rem 0 0; color: var(--muted); font-size: .78rem; line-height: 1.45; }
+
+.offer-section { width: min(1180px, calc(100% - 40px)); margin: 0 auto 7rem; padding: clamp(2rem, 5vw, 4.5rem); display: grid; grid-template-columns: .82fr 1.18fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; border-radius: 38px; background: linear-gradient(140deg, #edf9ff 0%, #f9f2ff 100%); border: 1px solid #e2dbec; box-shadow: 0 24px 65px rgba(50, 18, 88, .10); }
+.offer-visual { position: relative; min-height: 550px; display: grid; place-items: center; }
+.offer-visual::before { content: ""; position: absolute; width: 92%; aspect-ratio: 1; border-radius: 50%; background: white; box-shadow: 0 16px 50px rgba(50, 18, 88, .08); }
+.offer-visual img { position: relative; z-index: 2; width: 112%; filter: drop-shadow(0 25px 28px rgba(50, 18, 88, .20)); }
+.offer-spark { position: absolute; z-index: 4; display: grid; place-items: center; border-radius: 50%; color: white; font-weight: 900; }
+.spark-a { width: 52px; height: 52px; right: 2%; top: 14%; background: var(--yellow); color: var(--purple-dark); }
+.spark-b { width: 28px; height: 28px; left: 1%; bottom: 18%; background: var(--pink); }
+.offer-copy h2 { color: var(--purple-dark); font-size: clamp(2.25rem, 4.5vw, 4.1rem); letter-spacing: -.05em; }
+.offer-intro { color: var(--muted); line-height: 1.7; }
+.offer-box { margin: 1.5rem 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: .75rem; }
+.offer-box > div { display: flex; align-items: flex-start; gap: .65rem; padding: .85rem; border-radius: 16px; background: rgba(255,255,255,.78); }
+.offer-box > div > span { flex: 0 0 auto; width: 25px; height: 25px; display: grid; place-items: center; border-radius: 50%; color: #397500; background: #dcf2c5; font-size: .72rem; font-weight: 900; }
+.offer-box p { margin: 0; display: grid; gap: .22rem; }
+.offer-box strong { color: var(--purple-dark); font-size: .83rem; }
+.offer-box small { color: var(--muted); line-height: 1.35; font-size: .69rem; }
+.offer-price { margin: 0 0 1rem; padding: 1.15rem 1.25rem; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .18rem 1rem; border: 2px solid #e4d5f2; border-radius: 18px; background: white; }
+.offer-price span { color: var(--muted); font-size: .78rem; font-weight: 900; text-transform: uppercase; letter-spacing: .07em; }
+.offer-price strong { grid-row: 1 / 3; grid-column: 2; color: var(--purple); font-size: clamp(1.8rem, 3.5vw, 2.55rem); letter-spacing: -.05em; }
+.offer-price small { color: var(--muted); font-size: .72rem; font-weight: 700; }
+.offer-button { width: 100%; }
+
+.faq-section { display: grid; grid-template-columns: .75fr 1.25fr; gap: 5rem; align-items: start; }
+.faq-heading { position: sticky; top: 2rem; }
+.faq-heading h2 { color: var(--purple-dark); font-size: clamp(2.2rem, 4vw, 3.65rem); letter-spacing: -.045em; }
+.faq-heading p { color: var(--muted); line-height: 1.65; }
+.faq-list { display: grid; gap: .75rem; }
+.faq-list details { background: white; border: 1px solid #eae1f2; border-radius: 19px; box-shadow: 0 10px 25px rgba(50, 18, 88, .05); overflow: hidden; }
+.faq-list summary { cursor: pointer; list-style: none; padding: 1.25rem 1.35rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; color: var(--purple-dark); font-weight: 900; }
+.faq-list summary::-webkit-details-marker { display: none; }
+.faq-list summary span { color: var(--pink); font-size: 1.2rem; transition: transform .2s ease; }
+.faq-list details[open] summary span { transform: rotate(45deg); }
+.faq-list details p { margin: 0; padding: 0 1.35rem 1.3rem; color: var(--muted); line-height: 1.65; font-size: .88rem; }
+
+.final-cta { position: relative; width: min(1180px, calc(100% - 40px)); margin: 0 auto 4rem; padding: clamp(3rem, 7vw, 6rem) 2rem; overflow: hidden; border-radius: 38px; background: linear-gradient(135deg, var(--purple-dark), #6c2ca5); color: white; text-align: center; box-shadow: 0 25px 60px rgba(50, 18, 88, .22); }
+.final-cta::before, .final-cta::after { content: ""; position: absolute; border-radius: 50%; }
+.final-cta::before { width: 180px; height: 180px; left: -80px; top: -85px; background: var(--pink); }
+.final-cta::after { width: 140px; height: 140px; right: -70px; bottom: -60px; background: var(--yellow); }
+.final-cta > span { color: #ffd959; font-size: .72rem; font-weight: 900; letter-spacing: .14em; }
+.final-cta h2 { position: relative; z-index: 1; max-width: 830px; margin: .9rem auto; font-size: clamp(2.3rem, 5vw, 4.4rem); letter-spacing: -.05em; }
+.final-cta p { position: relative; z-index: 1; max-width: 650px; margin: 0 auto 1.5rem; color: #d9cbe7; line-height: 1.65; }
+.final-price { position: relative; z-index: 1; display: block; width: fit-content; margin: 0 auto 1.25rem; padding: .65rem 1rem; border: 1px solid rgba(255,255,255,.2); border-radius: 999px; background: rgba(255,255,255,.1); color: #ffd959; font-size: 1.05rem; }
+.final-cta .primary-cta { position: relative; z-index: 1; }
+
+footer { width: min(1080px, calc(100% - 40px)); margin: auto; padding: 1rem 0 7rem; text-align: center; color: var(--muted); }
+.footer-brand { display: inline-flex; align-items: center; gap: .8rem; text-align: left; }
+.footer-brand strong { display: block; color: var(--purple-dark); }
+.footer-brand small { display: block; margin-top: .2rem; font-size: .58rem; letter-spacing: .1em; }
+footer > p { font-size: .75rem; font-weight: 800; }
+.footer-note { max-width: 850px; margin: .7rem auto 0; color: #8a8292; font-weight: 400; line-height: 1.6; }
+
+.mobile-sticky { display: none; }
+.lightbox { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 3rem 5rem; background: rgba(21, 7, 35, .92); backdrop-filter: blur(8px); }
+.lightbox figure { margin: 0; display: grid; place-items: center; gap: .75rem; }
+.lightbox img { max-height: calc(100vh - 7rem); max-width: min(86vw, 760px); border-radius: 12px; box-shadow: 0 28px 80px rgba(0,0,0,.5); }
+.lightbox figcaption { color: white; font-size: .78rem; font-weight: 800; }
+.lightbox-close, .lightbox-arrow { position: fixed; border: 0; display: grid; place-items: center; color: white; background: rgba(255,255,255,.13); cursor: pointer; }
+.lightbox-close { top: 1rem; right: 1rem; width: 48px; height: 48px; border-radius: 50%; font-size: 2rem; }
+.lightbox-arrow { top: 50%; width: 52px; height: 72px; transform: translateY(-50%); border-radius: 18px; font-size: 2.5rem; }
+.lightbox-prev { left: 1.2rem; }
+.lightbox-next { right: 1.2rem; }
+.lightbox-close:hover, .lightbox-arrow:hover { background: rgba(255,255,255,.22); }
+
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; padding: 3rem 2rem; text-align: center; }
+  .hero-copy { display: flex; flex-direction: column; align-items: center; }
+  .hero-visual { min-height: 430px; }
+  .hero-visual img { width: min(90%, 520px); }
+  .hero-checks { text-align: left; }
+  .hero-price { margin-left: auto; margin-right: auto; }
+  .fact-strip { margin-top: -25px; }
+  .highlight-grid { grid-template-columns: repeat(2, 1fr); }
+  .early-cta { flex-direction: column; text-align: center; }
+  .inside-layout { grid-template-columns: 1fr; }
+  .inside-copy { position: static; text-align: center; }
+  .inside-copy h2, .inside-copy > p { margin-left: auto; margin-right: auto; }
+  .inside-points { max-width: 610px; margin: auto; text-align: left; }
+  .progress-layout, .use-card, .offer-section, .faq-section { grid-template-columns: 1fr; }
+  .offer-visual { min-height: 430px; }
+  .offer-visual img { width: min(100%, 580px); }
+  .faq-heading { position: static; text-align: center; }
+  .faq-heading p { max-width: 600px; margin-left: auto; margin-right: auto; }
+}
+
+@media (max-width: 620px) {
+  .top-note { font-size: .62rem; letter-spacing: .035em; }
+  .site-header { width: min(100% - 28px, 1180px); min-height: 72px; }
+  .brand-mark { width: 40px; height: 40px; }
+  .brand strong { font-size: .86rem; }
+  .brand small { display: none; }
+  .header-cta { padding: .75rem .88rem; font-size: .7rem; }
+  .hero { width: min(100% - 18px, 1240px); border-radius: 27px; padding: 2.2rem 1.15rem; min-height: auto; }
+  .eyebrow { font-size: .61rem; }
+  h1 { font-size: clamp(2.25rem, 13vw, 3.3rem); }
+  .hero-lead { line-height: 1.6; }
+  .primary-cta { width: 100%; font-size: .77rem; padding: 1.05rem .9rem; }
+  .hero-visual { min-height: 330px; }
+  .hero-visual img { width: 108%; }
+  .floating-card { padding: .65rem .75rem; }
+  .card-pages { left: -2%; bottom: 13%; }
+  .card-print { right: -3%; top: 15%; }
+  .fact-strip { grid-template-columns: repeat(2, 1fr); border-radius: 20px; }
+  .fact-strip div:nth-child(2) { border-right: 0; }
+  .fact-strip div:nth-child(-n+2) { border-bottom: 1px solid #eee6f6; }
+  .section { width: min(100% - 28px, 1120px); padding: 5rem 0; }
+  .highlight-grid { grid-template-columns: 1fr; }
+  .highlight-card { min-height: 0; }
+  .early-cta { width: min(100% - 28px, 1120px); padding: 2.2rem 1.35rem; }
+  .secondary-cta { width: 100%; }
+  .inside-section { padding: 5rem 14px; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: .7rem; }
+  .page-card-2, .page-card-5, .page-card-8 { margin-top: 0; }
+  .page-card > span { padding: .65rem; font-size: .65rem; }
+  .progress-section { padding-bottom: 5rem; }
+  .progress-list > div { align-items: flex-start; }
+  .use-section { padding: 0 14px 5rem; }
+  .use-card { border-radius: 26px; padding: 2rem 1.25rem; }
+  .offer-section { width: min(100% - 28px, 1180px); border-radius: 28px; padding: 2rem 1.2rem; margin-bottom: 5rem; }
+  .offer-visual { min-height: 330px; }
+  .offer-visual img { width: 110%; }
+  .offer-box { grid-template-columns: 1fr; }
+  .offer-price { grid-template-columns: 1fr; text-align: center; }
+  .offer-price strong { grid-row: auto; grid-column: auto; }
+  .faq-section { gap: 2rem; }
+  .final-cta { width: min(100% - 28px, 1180px); border-radius: 28px; padding-left: 1.2rem; padding-right: 1.2rem; }
+  footer { padding-bottom: 7rem; }
+  .mobile-sticky { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 50; min-height: 52px; align-items: center; justify-content: center; gap: .7rem; border-radius: 999px; color: white; background: linear-gradient(135deg, var(--pink), #ff745e); box-shadow: 0 15px 35px rgba(42, 16, 68, .35); font-size: .78rem; font-weight: 900; transform: translateY(90px); opacity: 0; pointer-events: none; transition: transform .25s ease, opacity .25s ease; }
+  .mobile-sticky.is-visible { display: flex; transform: translateY(0); opacity: 1; pointer-events: auto; }
+  .lightbox { padding: 3.8rem .8rem 5rem; }
+  .lightbox img { max-width: calc(100vw - 1.6rem); max-height: calc(100vh - 9rem); }
+  .lightbox-arrow { top: auto; bottom: 1rem; width: 58px; height: 44px; transform: none; }
+  .lightbox-prev { left: calc(50% - 68px); }
+  .lightbox-next { right: calc(50% - 68px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-visual img { animation: none; }
+  * { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<link rel="preload" as="image" href="./mockup-actividades.webp"/><main><div class="top-note">Material digital · USD 9,99 · Compra segura por Hotmart</div><header class="site-header"><a class="brand" href="#inicio" aria-label="Ir al inicio"><span class="brand-mark">NL</span><span><strong>Next Level eBooks</strong><small>APRENDE · MEJORA · CRECE</small></span></a><a class="header-cta" href="https://pay.hotmart.com/A107105495F">Quiero el eBook</a></header><section class="hero" id="inicio"><div class="hero-copy"><div class="eyebrow"><span>★</span> APRENDER JUGANDO ES MÁS DIVERTIDO</div><h1>Un libro lleno de actividades para <em>aprender, crear y divertirse</em></h1><p class="hero-lead">Una propuesta práctica para acompañar a niños y niñas de 3, 4 y 5 años con consignas visuales, entretenidas y listas para imprimir.</p><ul class="hero-checks"><li><span>✓</span> Más de 80 actividades variadas</li><li><span>✓</span> Trazos, números, colores, laberintos y más</li><li><span>✓</span> Archivo digital en formato A4</li></ul><div class="hero-price" aria-label="Precio del eBook: USD 9,99"><span>Acceso completo por solo</span><strong>USD 9,99</strong></div><a class="primary-cta" href="https://pay.hotmart.com/A107105495F">QUIERO MI LIBRO DE ACTIVIDADES <span>→</span></a><p class="microcopy"><span>🔒</span> Pago protegido y entrega digital mediante Hotmart</p></div><div class="hero-visual" aria-label="Mockup del libro Mi primer libro de actividades"><div class="shape shape-one"></div><div class="shape shape-two"></div><img src="./mockup-actividades.webp" alt="Mi primer libro de actividades para niños de 3, 4 y 5 años"/><div class="floating-card card-pages"><strong>81</strong><span>páginas A4</span></div><div class="floating-card card-print"><strong>🖨️</strong><span>Listo para imprimir</span></div></div></section><section class="fact-strip" aria-label="Características del producto"><div><strong>3, 4 y 5</strong><span>años</span></div><div><strong>80+</strong><span>actividades</span></div><div><strong>PDF A4</strong><span>formato digital</span></div><div><strong>USD 9,99</strong><span>acceso digital</span></div></section><section class="section learning"><div class="section-heading"><span class="section-kicker">TODO EN UN SOLO MATERIAL</span><h2>Actividades que convierten cada página en una pequeña aventura</h2><p>El contenido avanza por áreas y combina práctica, observación y creatividad con una estética clara y amigable.</p></div><div class="highlight-grid"><article class="highlight-card card-1"><span class="highlight-icon">✏️</span><h3>Trazos y preescritura</h3><p>Prácticas progresivas para repasar líneas, curvas, vocales y letras.</p></article><article class="highlight-card card-2"><span class="highlight-icon">🔢</span><h3>Números y cantidades</h3><p>Ejercicios visuales para contar, unir, completar y reconocer cantidades.</p></article><article class="highlight-card card-3"><span class="highlight-icon">🧩</span><h3>Lógica y atención</h3><p>Series, diferencias, parejas y desafíos que invitan a observar con atención.</p></article><article class="highlight-card card-4"><span class="highlight-icon">🌈</span><h3>Colores y formas</h3><p>Actividades para relacionar colores, reconocer formas y completar secuencias.</p></article><article class="highlight-card card-5"><span class="highlight-icon">🐻</span><h3>Animales y entorno</h3><p>Consignas amigables para conocer animales, hábitats y objetos cotidianos.</p></article><article class="highlight-card card-6"><span class="highlight-icon">🎨</span><h3>Creatividad</h3><p>Páginas para colorear, dibujar y expresarse libremente mientras aprende.</p></article></div></section><section class="early-cta"><div><span>UNA HERRAMIENTA PRÁCTICA PARA CASA</span><h2>Menos tiempo buscando fichas sueltas. Más momentos para compartir.</h2></div><a class="secondary-cta" href="https://pay.hotmart.com/A107105495F">VER EL EBOOK EN HOTMART →</a></section><section class="inside-section" id="interior"><div class="inside-layout"><div class="inside-copy"><span class="section-kicker">PÁGINAS REALES DEL EBOOK</span><h2>Conocé el material por dentro</h2><p>No son imágenes de ejemplo ni actividades inventadas para la página. Esta selección pertenece al archivo digital que vas a recibir.</p><div class="inside-points"><div><span>01</span><p><strong>Consignas cortas</strong> para comprender fácilmente qué hacer.</p></div><div><span>02</span><p><strong>Diseño visual claro</strong> con personajes y elementos amigables.</p></div><div><span>03</span><p><strong>Recorrido variado</strong> para alternar práctica, juego y creatividad.</p></div></div></div><div class="gallery-grid"><button class="page-card page-card-1" aria-label="Ampliar: Trazos"><img src="./ebook-pages/page-5.jpg" alt="Actividad real de trazos y grafomotricidad" loading="lazy"/><span>Trazos<b>＋</b></span></button><button class="page-card page-card-2" aria-label="Ampliar: Números"><img src="./ebook-pages/page-16.jpg" alt="Actividad real de números y cantidades" loading="lazy"/><span>Números<b>＋</b></span></button><button class="page-card page-card-3" aria-label="Ampliar: Colores"><img src="./ebook-pages/page-25.jpg" alt="Actividad real para unir objetos del mismo color" loading="lazy"/><span>Colores<b>＋</b></span></button><button class="page-card page-card-4" aria-label="Ampliar: Laberintos"><img src="./ebook-pages/page-39.jpg" alt="Actividad real de laberintos" loading="lazy"/><span>Laberintos<b>＋</b></span></button><button class="page-card page-card-5" aria-label="Ampliar: Observación"><img src="./ebook-pages/page-44.jpg" alt="Actividad real para encontrar diferencias" loading="lazy"/><span>Observación<b>＋</b></span></button><button class="page-card page-card-6" aria-label="Ampliar: Recorta y pega"><img src="./ebook-pages/page-51.jpg" alt="Actividad real para recortar y pegar" loading="lazy"/><span>Recorta y pega<b>＋</b></span></button><button class="page-card page-card-7" aria-label="Ampliar: Vocales"><img src="./ebook-pages/page-65.jpg" alt="Actividad real de vocales y preescritura" loading="lazy"/><span>Vocales<b>＋</b></span></button><button class="page-card page-card-8" aria-label="Ampliar: Animales"><img src="./ebook-pages/page-70.jpg" alt="Actividad real sobre hábitats de animales" loading="lazy"/><span>Animales<b>＋</b></span></button><button class="page-card page-card-9" aria-label="Ampliar: Creatividad"><img src="./ebook-pages/page-75.jpg" alt="Actividad real para colorear y dibujar" loading="lazy"/><span>Creatividad<b>＋</b></span></button></div></div></section><section class="section progress-section"><div class="section-heading"><span class="section-kicker">APRENDIZAJE PASO A PASO</span><h2>Un recorrido organizado para acompañar distintas habilidades</h2><p>Las secciones avanzan desde ejercicios de trazo hasta propuestas de lectura inicial, entorno y creatividad.</p></div><div class="progress-layout"><div class="progress-list"><div><b>1</b><span><strong>Coordinación y trazo</strong><small>Líneas rectas, curvas, diagonales, ondas y espirales.</small></span></div><div><b>2</b><span><strong>Pensamiento lógico</strong><small>Series, parejas, cantidades, laberintos y diferencias.</small></span></div><div><b>3</b><span><strong>Prelectura y entorno</strong><small>Vocales, consonantes, palabras, animales y objetos.</small></span></div><div><b>4</b><span><strong>Imaginación y expresión</strong><small>Colorear, completar escenas y dibujar libremente.</small></span></div></div><div class="diploma-card"><div class="diploma-badge">★ FINAL ESPECIAL</div><img src="./ebook-pages/page-81.jpg" alt="Diploma de pequeño explorador incluido al final del eBook" loading="lazy"/><p>Al terminar, el pequeño explorador encuentra un diploma para celebrar su esfuerzo.</p></div></div></section><section class="use-section"><div class="use-card"><div class="use-copy"><span class="section-kicker">HECHO PARA EL DÍA A DÍA</span><h2>Imprimí la actividad que necesites y empezá</h2><p>Podés recorrer el libro en orden o elegir una página según el interés del momento. Prepará lápices, crayones, tijera con supervisión y muchas ganas de jugar.</p><ul><li>Para compartir tiempo de calidad en casa</li><li>Para sumar propuestas durante fines de semana o vacaciones</li><li>Para complementar otras experiencias de nivel inicial</li></ul></div><div class="use-steps" aria-label="Cómo usar el eBook"><div><span>1</span><strong>Comprá</strong><p>Finalizá el pago seguro en Hotmart.</p></div><div><span>2</span><strong>Accedé</strong><p>Seguí las indicaciones de entrega digital.</p></div><div><span>3</span><strong>Imprimí</strong><p>Elegí las páginas y empezá a disfrutar.</p></div></div></div></section><section class="offer-section" id="comprar"><div class="offer-visual"><span class="offer-spark spark-a">★</span><span class="offer-spark spark-b">●</span><img src="./mockup-actividades.webp" alt="Libro digital Mi primer libro de actividades" loading="lazy"/></div><div class="offer-copy"><span class="section-kicker">ACCESO DIGITAL</span><h2>Todo listo para crear nuevos momentos de aprendizaje</h2><p class="offer-intro">Recibí el eBook completo y elegí una nueva actividad cada vez que quieran aprender jugando.</p><div class="offer-box"><div><span>✓</span><p><strong>81 páginas en PDF</strong><small>Formato A4 listo para imprimir</small></p></div><div><span>✓</span><p><strong>Más de 80 actividades</strong><small>Organizadas en 14 secciones</small></p></div><div><span>✓</span><p><strong>Diploma final incluido</strong><small>Para celebrar el recorrido</small></p></div><div><span>✓</span><p><strong>Entrega mediante Hotmart</strong><small>Compra procesada en la plataforma oficial</small></p></div></div><div class="offer-price" aria-label="Precio del eBook: USD 9,99"><span>Precio del eBook</span><strong>USD 9,99</strong><small>Pago único · Producto digital</small></div><a class="primary-cta offer-button" href="https://pay.hotmart.com/A107105495F">OBTENER EL EBOOK · USD 9,99 <span>→</span></a><p class="microcopy"><span>🔒</span> Al continuar, serás dirigido al checkout seguro de Hotmart</p></div></section><section class="section faq-section"><div class="faq-heading"><span class="section-kicker">PREGUNTAS FRECUENTES</span><h2>Todo lo que necesitás saber antes de empezar</h2><p>La entrega es digital y la compra se realiza en el checkout oficial de Hotmart.</p></div><div class="faq-list"><details><summary>¿Qué voy a recibir?<span>＋</span></summary><p>Un eBook digital en PDF, preparado en tamaño A4 y compuesto por 81 páginas que incluyen portada, índice, actividades y un diploma final.</p></details><details><summary>¿Es un libro físico?<span>＋</span></summary><p>No. Es un producto 100 % digital. No se envía ningún libro impreso al domicilio.</p></details><details><summary>¿Para qué edades está pensado?<span>＋</span></summary><p>Fue diseñado como material de nivel inicial para niños y niñas de 3, 4 y 5 años. Cada adulto puede elegir las actividades adecuadas según el momento y ritmo de aprendizaje del niño.</p></details><details><summary>¿Cómo accedo después de comprar?<span>＋</span></summary><p>El pago y la entrega digital se gestionan mediante Hotmart. Después de confirmarse la compra, la plataforma te indicará cómo acceder al producto.</p></details><details><summary>¿Necesito una impresora a color?<span>＋</span></summary><p>No es obligatorio. Muchas actividades pueden utilizarse impresas en blanco y negro, aunque los ejercicios de colores se aprovechan mejor con impresión a color o viéndolos como referencia en pantalla.</p></details><details><summary>¿Puedo volver a imprimir las actividades?<span>＋</span></summary><p>Podés imprimir las páginas que necesites para uso personal, respetando las condiciones de uso y la licencia del producto.</p></details></div></section><section class="final-cta"><span>APRENDE · JUEGA · CREA</span><h2>Una nueva aventura puede comenzar con la próxima página</h2><p>Accedé a “Mi primer libro de actividades” y disfrutá de un material práctico, colorido y fácil de usar.</p><strong class="final-price">Disponible por USD 9,99</strong><a class="primary-cta" href="https://pay.hotmart.com/A107105495F">QUIERO EL EBOOK AHORA <span>→</span></a></section><footer><div class="footer-brand"><span class="brand-mark">NL</span><div><strong>Next Level eBooks</strong><small>APRENDE · MEJORA · CRECE</small></div></div><p>Producto digital educativo. No se envía ningún artículo físico.</p><p class="footer-note">Este material ofrece actividades educativas generales y no sustituye el acompañamiento ni las orientaciones personalizadas de docentes, psicopedagogos u otros profesionales. Hotmart procesa el pago y la entrega; esta página no representa una comunicación oficial de Hotmart.</p></footer><a class="mobile-sticky " href="https://pay.hotmart.com/A107105495F">OBTENER EL EBOOK · USD 9,99 <span>→</span></a></main>
+<script>
+(() => {
+  const checkout = "https://pay.hotmart.com/A107105495F";
+  document.querySelectorAll('a[href^="https://pay.hotmart.com/"]').forEach((link) => {
+    link.href = checkout;
+    link.target = "_self";
+  });
+
+  const sticky = document.querySelector(".mobile-sticky");
+  const updateSticky = () => sticky?.classList.toggle("is-visible", window.scrollY > 650);
+  updateSticky();
+  window.addEventListener("scroll", updateSticky, { passive: true });
+
+  const pages = [...document.querySelectorAll(".page-card")].map((button) => ({
+    src: button.querySelector("img").getAttribute("src"),
+    alt: button.querySelector("img").getAttribute("alt"),
+    label: button.querySelector("span").childNodes[0].textContent.trim(),
+  }));
+  let current = 0;
+  let lightbox = null;
+
+  const close = () => {
+    if (!lightbox) return;
+    lightbox.remove();
+    lightbox = null;
+    document.body.style.overflow = "";
+  };
+
+  const renderPage = () => {
+    if (!lightbox) return;
+    const page = pages[current];
+    const image = lightbox.querySelector("figure img");
+    image.src = page.src;
+    image.alt = page.alt;
+    lightbox.querySelector("figcaption").textContent = page.label + " · Página real del eBook";
+    lightbox.setAttribute("aria-label", "Vista ampliada: " + page.label);
+  };
+
+  const move = (step) => {
+    current = (current + step + pages.length) % pages.length;
+    renderPage();
+  };
+
+  const open = (index) => {
+    current = index;
+    lightbox = document.createElement("div");
+    lightbox.className = "lightbox";
+    lightbox.setAttribute("role", "dialog");
+    lightbox.setAttribute("aria-modal", "true");
+    lightbox.innerHTML = '<button class="lightbox-close" aria-label="Cerrar vista ampliada">×</button><button class="lightbox-arrow lightbox-prev" aria-label="Página anterior">‹</button><figure><img><figcaption></figcaption></figure><button class="lightbox-arrow lightbox-next" aria-label="Página siguiente">›</button>';
+    document.body.appendChild(lightbox);
+    document.body.style.overflow = "hidden";
+    renderPage();
+    lightbox.querySelector(".lightbox-close").addEventListener("click", close);
+    lightbox.querySelector(".lightbox-prev").addEventListener("click", (event) => { event.stopPropagation(); move(-1); });
+    lightbox.querySelector(".lightbox-next").addEventListener("click", (event) => { event.stopPropagation(); move(1); });
+    lightbox.querySelector("figure").addEventListener("click", (event) => event.stopPropagation());
+    lightbox.addEventListener("click", close);
+    lightbox.querySelector(".lightbox-close").focus();
+  };
+
+  document.querySelectorAll(".page-card").forEach((button, index) => {
+    button.addEventListener("click", () => open(index));
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (!lightbox) return;
+    if (event.key === "Escape") close();
+    if (event.key === "ArrowRight") move(1);
+    if (event.key === "ArrowLeft") move(-1);
+  });
+})();</script>
+</body>
+</html>
